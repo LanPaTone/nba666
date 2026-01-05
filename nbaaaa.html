@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>NBA / WNBA 球員互動介紹</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f2f2f2;
+}
+section{
+    max-width:900px;
+    margin:30px auto;
+    background:white;
+    padding:24px;
+    border-radius:12px;
+}
+h1,h2{
+    text-align:center;
+}
+#playerCard{
+    display:flex;
+    gap:24px;
+    align-items:flex-start;
+}
+#playerCard img{
+    width:180px;
+    height:240px;
+    object-fit:cover;
+    border-radius:10px;
+}
+button{
+    margin:4px 6px;
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    background:#17408B;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#0d2c5a;
+}
+.shoe a{
+    color:#17408B;
+    text-decoration:none;
+}
+.styleBox{
+    background:#f5f7fa;
+    padding:16px;
+    border-radius:8px;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏀 NBA / WNBA 球員互動介紹網站</h1>
+
+<section>
+<h2>① 球員介紹與代表球鞋</h2>
+<div id="playerCard">
+    <img id="playerImg">
+    <div>
+        <p id="playerName"></p>
+        <p id="playerLeague"></p>
+        <p id="playerTeam"></p>
+        <p id="playerPosition"></p>
+
+        <strong>代表球鞋：</strong>
+        <div id="shoeArea"></div>
+
+        <br>
+        <button onclick="drawPlayer()">換一位球員</button>
+    </div>
+</div>
+</section>
+
+<section>
+<h2>② 球員比賽風格分析</h2>
+<div class="styleBox">
+    <p id="playerStyle"></p>
+    <p id="playerDetail"></p>
+</div>
+</section>
+
+<section>
+<h2>③ 球風小測驗</h2>
+
+<p>1. 你進攻時偏好？</p>
+<button onclick="answer('shooter')">外線投射</button>
+<button onclick="answer('power')">切入對抗</button>
+
+<p>2. 你比較喜歡？</p>
+<button onclick="answer('scorer')">自己得分</button>
+<button onclick="answer('playmaker')">帶動隊友</button>
+
+<p>3. 節奏選擇？</p>
+<button onclick="answer('playmaker')">穩定</button>
+<button onclick="answer('scorer')">快速</button>
+
+<p>4. 防守時你會？</p>
+<button onclick="answer('power')">卡位護框</button>
+<button onclick="answer('shooter')">外線壓迫</button>
+
+<p>5. 關鍵時刻？</p>
+<button onclick="answer('scorer')">自己出手</button>
+<button onclick="answer('playmaker')">創造機會</button>
+
+<br><br>
+<button onclick="showResult()">看結果</button>
+<p id="quizResult"></p>
+</section>
+
+<script>
+const players = [
+{
+name:"Stephen Curry",
+league:"NBA",
+team:"金州勇士",
+position:"後衛",
+style:"射手型",
+detail:"以外線投射與無球跑動為核心，不只自己得分，也能透過拉開空間影響整體進攻節奏，是改變比賽型態的射手。",
+img:"https://cdn.nba.com/headshots/nba/latest/260x190/201939.png",
+shoes:[
+{name:"UA Curry 1", link:"Curry1.webp"},
+{name:"UA Curry 2", link:"curry2.jpg"},
+{name:"UA Curry 3", link:"Curry3.avif"}
+]
+},
+{
+name:"LeBron James",
+league:"NBA",
+team:"洛杉磯湖人",
+position:"前鋒",
+style:"全能型",
+detail:"能得分、傳球與組織進攻，是球隊的進攻發動機，擅長閱讀防守並做出最有效的選擇。",
+img:"https://cdn.nba.com/headshots/nba/latest/260x190/2544.png",
+shoes:[
+{name:"LeBron Soldier 11", link:"11-6.webp"}
+]
+},
+{
+name:"Kevin Durant",
+league:"NBA",
+team:"休士頓火箭",
+position:"前鋒",
+style:"得分型",
+detail:"進攻手段全面，能在任何位置出手投籃，身高與手感讓防守者難以干擾，是關鍵時刻的終結者。",
+img:"https://cdn.nba.com/headshots/nba/latest/260x190/201142.png",
+shoes:[
+{name:"Nike KD 17", link:"0-6.jpg"}
+]
+},
+{
+name:"Caitlin Clark",
+league:"WNBA",
+team:"印第安那狂熱",
+position:"後衛",
+style:"射手型",
+detail:"具備極遠射程與快速出手能力，能自行創造進攻空間，是能瞬間改變比賽節奏的外線得分手。",
+img:"4433403.png",
+},
+{
+name:"Paige Bueckers",
+league:"WNBA",
+team:"達拉斯羽翼",
+position:"後衛",
+style:"全能型",
+detail:"攻守兩端都具影響力，判斷成熟、失誤率低，能在不同角色間切換，是球隊的穩定核心。",
+img:"i (3).png",
+},
+{
+name:"A’ja Wilson",
+league:"WNBA",
+team:"拉斯維加斯王牌",
+position:"前鋒 / 中鋒",
+style:"力量型",
+detail:"內線攻守核心，擅長身體對抗與護框，能在禁區穩定得分並影響對手進攻選擇。",
+img:"i.png",
+shoes:[
+{name:"Nike A'ja 1", link:"nike-aone-pinkaura-2.webp"}
+]
+},
+{
+name:"Sabrina Ionescu",
+league:"WNBA",
+team:"紐約自由人",
+position:"後衛",
+style:"全能型",
+detail:"能得分也能組織，是後場的關鍵角色。",
+img:"i (1).png",
+shoes:[
+{name:"Nike Sabrina 1", link:"1.jpg"},
+{name:"Nike Sabrina 2", link:"2.jpg"},
+{name:"Nike Sabrina 3", link:"3.jpg"}
+]
+}
+];
+
+let score={shooter:0,power:0,scorer:0,playmaker:0};
+
+function drawPlayer(){
+const p=players[Math.floor(Math.random()*players.length)];
+playerImg.src=p.img;
+playerName.textContent="姓名："+p.name;
+playerLeague.textContent="聯盟："+p.league;
+playerTeam.textContent="球隊："+p.team;
+playerPosition.textContent="位置："+p.position;
+playerStyle.textContent="風格分類："+p.style;
+playerDetail.textContent=p.detail;
+
+shoeArea.innerHTML="";
+p.shoes.forEach(s=>{
+shoeArea.innerHTML+=`<div class="shoe">👟 <a href="${s.link}" target="_blank">${s.name}</a></div>`;
+});
+}
+
+function answer(t){score[t]++;}
+
+function showResult(){
+let result="全能平衡型球員";
+if(score.shooter>=3) result="純射手型球員";
+if(score.power>=3) result="力量衝擊型球員";
+if(score.scorer>=3) result="得分核心型球員";
+if(score.playmaker>=3) result="組織帶動型球員";
+quizResult.textContent="你的球風屬於："+result;
+}
+
+drawPlayer();
+</script>
+
+</body>
+</html>
